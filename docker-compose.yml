@@ -23,7 +23,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      network: host
+      #network: host
       args:
         ASTERISK_GID: ${ASTERISK_GID:-995}
     container_name: ai_engine
