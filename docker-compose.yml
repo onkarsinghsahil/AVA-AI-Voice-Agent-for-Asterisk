@@ -192,7 +192,7 @@ services:
       args:
         AAVA_BUILD_COMMIT: ${AAVA_BUILD_COMMIT:-}
         AAVA_BUILD_VERSION: ${AAVA_BUILD_VERSION:-}
-      network: host
+      #network: host
     container_name: admin_ui
     network_mode: host
     # Grant docker socket access to non-root user (appuser runs as UID 1000)
