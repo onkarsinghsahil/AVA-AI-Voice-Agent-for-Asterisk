@@ -30,7 +30,7 @@ services:
     # Container runs as appuser (member of asterisk group via Dockerfile)
     # Files inherit group ownership from setgid directory (set up by preflight.sh)
     user: "appuser"
-    network_mode: host
+    #network_mode: host
     volumes:
       - engine_trust:/var/lib/ava-engine-trust:ro
       - engine_phone_private:/var/lib/ava-engine-private:rw
@@ -65,7 +65,7 @@ services:
     build:
       context: ./local_ai_server
       dockerfile: Dockerfile
-      network: host
+      #network: host
       args:
         - INCLUDE_VOSK=${INCLUDE_VOSK:-true}
         - INCLUDE_SHERPA=${INCLUDE_SHERPA:-true}
@@ -79,7 +79,7 @@ services:
         - INCLUDE_LLAMA=${INCLUDE_LLAMA:-true}
         - INCLUDE_KROKO_EMBEDDED=${INCLUDE_KROKO_EMBEDDED:-false}
     container_name: local_ai_server
-    network_mode: host
+    #network_mode: host
     env_file:
       - .env
     volumes:
